@@ -7,9 +7,9 @@
     ],
     "active": true,
     "status": "watching",
-    "context_hash": "test_cloud",
+    "context_hash": "",
     "alerted_live": false,
-    "last_checked": "2026-12-11 17:56:13",
+    "last_checked": "2026-12-11 18:03:51",
     "last_snippet": ""
   }
 ]
