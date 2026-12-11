@@ -339,11 +339,20 @@ def fetch_rendered_snapshot(
 
             for url in target_urls:
                 page.goto(url, wait_until="domcontentloaded", timeout=60000)
+                # Wait for Cloudflare "Just a moment..." redirect to finish if shown
+                for _ in range(15):
+                    try:
+                        t_now = (page.title() or "").lower()
+                        if "just a moment" not in t_now and "attention required" not in t_now:
+                            break
+                    except Exception:
+                        pass
+                    page.wait_for_timeout(2000)
                 try:
                     page.wait_for_load_state("networkidle", timeout=12000)
                 except Exception:
                     pass
-                page.wait_for_timeout(4000)
+                page.wait_for_timeout(3500)
                 pages_html[url] = page.content()
 
                 # If discovering catalog, also try clicking "Coming Soon" tab/link to load upcoming films
