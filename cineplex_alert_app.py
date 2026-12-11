@@ -631,12 +631,12 @@ def check_all_watches(
     now_str = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     try:
         snap = fetch_rendered_snapshot(insecure=insecure, discover_catalog=True)
+        all_text_parts: list[str] = []
         if verbose:
             log_event(
                 "INFO",
                 f"Scraped {len(snap['pages_html'])} view(s), detected {len(snap['movies'])} movie(s).",
             )
-        all_text_parts: list[str] = []
         all_links: list[tuple[str, str]] = []
         for url, html in snap["pages_html"].items():
             parser = VisibleTextExtractor()
@@ -646,6 +646,9 @@ def check_all_watches(
         if snap["json_blob"]:
             all_text_parts.append(snap["json_blob"])
         combined_text = "\n".join(all_text_parts)
+        if verbose and len(snap["movies"]) == 0:
+            preview = " ".join(combined_text.split())[:300]
+            log_event("WARN", f"0 movies found. Page preview: {preview or '(empty page)'}")
 
         for item in items:
             if not item.get("active", True):
