@@ -1,0 +1,5 @@
+.venv/
+__pycache__/
+*.pyc
+.watcher_secrets.json
+catalog_cache.json
