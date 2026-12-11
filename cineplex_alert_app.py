@@ -355,8 +355,11 @@ def fetch_rendered_snapshot(
                                 loc = page.get_by_role("button", name=re.compile(tab_label, re.I)).first
                             if loc.count() > 0:
                                 loc.click(timeout=4000)
-                                page.wait_for_load_state("networkidle", timeout=10000)
-                                page.wait_for_timeout(1800)
+                                try:
+                                    page.wait_for_load_state("networkidle", timeout=8000)
+                                except Exception:
+                                    pass
+                                page.wait_for_timeout(2000)
                                 pages_html[f"{url}#{tab_label}"] = page.content()
                                 # Extract visible movie cards/headings from DOM as fallback
                                 titles = page.evaluate(
@@ -627,7 +630,12 @@ def check_all_watches(
     alerts_sent = 0
     now_str = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     try:
-        snap = fetch_rendered_snapshot(insecure=insecure, discover_catalog=False)
+        snap = fetch_rendered_snapshot(insecure=insecure, discover_catalog=True)
+        if verbose:
+            log_event(
+                "INFO",
+                f"Scraped {len(snap['pages_html'])} view(s), detected {len(snap['movies'])} movie(s).",
+            )
         all_text_parts: list[str] = []
         all_links: list[tuple[str, str]] = []
         for url, html in snap["pages_html"].items():
