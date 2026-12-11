@@ -338,8 +338,12 @@ def fetch_rendered_snapshot(
             page.on("response", _on_response)
 
             for url in target_urls:
-                page.goto(url, wait_until="networkidle", timeout=35000)
-                page.wait_for_timeout(2500)
+                page.goto(url, wait_until="domcontentloaded", timeout=60000)
+                try:
+                    page.wait_for_load_state("networkidle", timeout=12000)
+                except Exception:
+                    pass
+                page.wait_for_timeout(4000)
                 pages_html[url] = page.content()
 
                 # If discovering catalog, also try clicking "Coming Soon" tab/link to load upcoming films
