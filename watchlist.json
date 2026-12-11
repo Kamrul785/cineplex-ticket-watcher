@@ -7,7 +7,7 @@
     ],
     "active": true,
     "status": "watching",
-    "context_hash": "",
+    "context_hash": "test_cloud",
     "alerted_live": false,
     "last_checked": "2026-12-11 17:14:48",
     "last_snippet": ""
